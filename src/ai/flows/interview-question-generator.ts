@@ -34,9 +34,7 @@ const prompt = ai.definePrompt({
   output: {schema: GenerateInterviewQuestionsOutputSchema},
   prompt: `You are an expert career coach. Generate a list of 10 common and insightful interview questions for a candidate applying for a role in the '{{{careerField}}}' field. 
   
-  For each question, provide a concise but powerful "success tip" on how to best answer it. Focus on what interviewers are typically looking for with that question.
-  
-  Your output MUST be a valid JSON object that strictly adheres to the provided output schema. Do not include any extra text or formatting outside of the JSON structure.`,
+  For each question, provide a concise but powerful "success tip" on how to best answer it. Focus on what interviewers are typically looking for with that question.`,
 });
 
 const generateInterviewQuestionsFlow = ai.defineFlow(
@@ -46,7 +44,9 @@ const generateInterviewQuestionsFlow = ai.defineFlow(
     outputSchema: GenerateInterviewQuestionsOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
+    const {output} = await prompt(input, {
+      output: { format: 'json' },
+    });
     return output!;
   }
 );
