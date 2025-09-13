@@ -2,6 +2,10 @@
 
 import { generateResume, type GenerateResumeInput } from '@/ai/flows/ai-resume-generation';
 import {
+  generateInterviewQuestions,
+  type GenerateInterviewQuestionsInput,
+} from '@/ai/flows/interview-question-generator';
+import {
   personalizedCareerRecommendations,
   type PersonalizedCareerRecommendationsInput,
 } from '@/ai/flows/personalized-career-recommendations';
@@ -38,6 +42,10 @@ const recommendationsInputSchema = z.object({
   skills: z.string().min(1, 'Skills are required'),
 });
 
+const interviewQuestionsInputSchema = z.object({
+  careerField: z.string().min(1, 'Career field is required'),
+});
+
 
 export async function handleGenerateResume(values: unknown) {
   const parsed = resumeInputSchema.safeParse(values);
@@ -72,4 +80,20 @@ export async function handleGetRecommendations(values: unknown) {
     console.error(e);
     return { error: 'Failed to get recommendations. Please try again.' };
   }
+}
+
+export async function handleGenerateInterviewQuestions(values: unknown) {
+    const parsed = interviewQuestionsInputSchema.safeParse(values);
+    if (!parsed.success) {
+        return { error: 'Invalid input.' };
+    }
+
+    try {
+        const input: GenerateInterviewQuestionsInput = parsed.data;
+        const result = await generateInterviewQuestions(input);
+        return { success: true, data: result };
+    } catch (e) {
+        console.error(e);
+        return { error: 'Failed to generate questions. Please try again.' };
+    }
 }

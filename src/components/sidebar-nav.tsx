@@ -17,6 +17,7 @@ import {
   GanttChartSquare,
   Home,
   Library,
+  Mic,
   Settings,
   Target,
 } from 'lucide-react';
@@ -26,6 +27,7 @@ const links = [
   { href: '/careers', label: 'Explore Careers', icon: Briefcase },
   { href: '/recommendations', label: 'AI Recommendations', icon: Bot },
   { href: '/resume-builder', label: 'AI Resume Builder', icon: FileText },
+  { href: '/interview-prep', label: 'AI Interview Prep', icon: Mic },
   { href: '/progress', label: 'My Progress', icon: Target },
   { href: '/resources', label: 'Resource Hub', icon: Library },
 ];

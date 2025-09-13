@@ -3,3 +3,4 @@ config();
 
 import '@/ai/flows/ai-resume-generation.ts';
 import '@/ai/flows/personalized-career-recommendations.ts';
+import '@/ai/flows/interview-question-generator.ts';

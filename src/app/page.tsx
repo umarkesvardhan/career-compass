@@ -6,7 +6,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Bot, Briefcase, FileText, GanttChartSquare, Library, Target } from 'lucide-react';
+import { ArrowRight, Bot, Briefcase, FileText, GanttChartSquare, Library, Mic, Target } from 'lucide-react';
 import Link from 'next/link';
 
 const features = [
@@ -27,6 +27,12 @@ const features = [
     description: 'Receive personalized suggestions based on your skills and interests.',
     href: '/recommendations',
     icon: Bot,
+  },
+   {
+    title: 'AI Interview Prep',
+    description: 'Practice with AI-generated questions for your target career.',
+    href: '/interview-prep',
+    icon: Mic,
   },
   {
     title: 'Track Your Progress',
