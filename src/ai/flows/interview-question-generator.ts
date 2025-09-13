@@ -36,7 +36,7 @@ const prompt = ai.definePrompt({
   
   For each question, provide a concise but powerful "success tip" on how to best answer it. Focus on what interviewers are typically looking for with that question.
   
-  Your output MUST be a valid JSON object that strictly adheres to the provided output schema. Do not include any extra text or formatting.`,
+  Your output MUST be a valid JSON object that strictly adheres to the provided output schema. Do not include any extra text or formatting outside of the JSON structure.`,
 });
 
 const generateInterviewQuestionsFlow = ai.defineFlow(
