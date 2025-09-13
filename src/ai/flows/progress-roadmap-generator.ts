@@ -36,11 +36,11 @@ const prompt = ai.definePrompt({
   prompt: `You are an expert career advisor. Generate a comprehensive progress roadmap for someone starting in the '{{{careerField}}}' field. 
 
   Create a list of 5-7 actionable milestones. Each milestone must have:
-  1.  A unique numerical 'id' (e.g., 1, 2, 3).
-  2.  A clear 'title'.
-  3.  A 'category' from one of the following: Education, Skills, Projects, Networking, or Job Application.
+  1. A unique numerical 'id' (e.g., 1, 2, 3).
+  2. A clear 'title'.
+  3. A 'category' from one of the following: Education, Skills, Projects, Networking, or Job Application.
   
-  Ensure the output is a valid JSON object matching the requested schema.`,
+  Your output MUST be a valid JSON object that strictly adheres to the provided output schema. Do not include any extra text or formatting outside of the JSON structure.`,
 });
 
 const generateProgressRoadmapFlow = ai.defineFlow(
