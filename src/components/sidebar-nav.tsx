@@ -1,0 +1,74 @@
+'use client';
+
+import {
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuItem,
+  SidebarMenuButton,
+  SidebarContent,
+  SidebarFooter,
+} from '@/components/ui/sidebar';
+import { usePathname } from 'next/navigation';
+import Link from 'next/link';
+import {
+  Bot,
+  Briefcase,
+  FileText,
+  GanttChartSquare,
+  Home,
+  Library,
+  Settings,
+  Target,
+} from 'lucide-react';
+
+const links = [
+  { href: '/', label: 'Dashboard', icon: Home },
+  { href: '/careers', label: 'Explore Careers', icon: Briefcase },
+  { href: '/recommendations', label: 'AI Recommendations', icon: Bot },
+  { href: '/resume-builder', label: 'AI Resume Builder', icon: FileText },
+  { href: '/progress', label: 'My Progress', icon: Target },
+  { href: '/resources', label: 'Resource Hub', icon: Library },
+];
+
+export function AppSidebarNav() {
+  const pathname = usePathname();
+
+  return (
+    <>
+      <SidebarHeader>
+        <Link href="/" className="flex items-center gap-2 font-bold text-xl font-headline">
+            <GanttChartSquare className="h-6 w-6 text-primary" />
+            <span>Career Compass</span>
+        </Link>
+      </SidebarHeader>
+      <SidebarContent className="p-2">
+        <SidebarMenu>
+          {links.map((link) => (
+            <SidebarMenuItem key={link.href}>
+              <SidebarMenuButton
+                asChild
+                isActive={pathname === link.href}
+                className="justify-start"
+              >
+                <Link href={link.href}>
+                  <link.icon className="h-4 w-4" />
+                  <span>{link.label}</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          ))}
+        </SidebarMenu>
+      </SidebarContent>
+      <SidebarFooter>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton className="justify-start">
+              <Settings className="h-4 w-4" />
+              <span>Settings</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarFooter>
+    </>
+  );
+}

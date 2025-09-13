@@ -1,0 +1,75 @@
+'use server';
+
+import { generateResume, type GenerateResumeInput } from '@/ai/flows/ai-resume-generation';
+import {
+  personalizedCareerRecommendations,
+  type PersonalizedCareerRecommendationsInput,
+} from '@/ai/flows/personalized-career-recommendations';
+import { z } from 'zod';
+
+const resumeInputSchema = z.object({
+  name: z.string().min(1, 'Name is required'),
+  email: z.string().email('Invalid email address'),
+  phone: z.string().min(1, 'Phone number is required'),
+  linkedin: z.string().url().optional().or(z.literal('')),
+  github: z.string().url().optional().or(z.literal('')),
+  summary: z.string().min(1, 'Summary is required'),
+  experience: z.array(z.object({
+    title: z.string().min(1, 'Title is required'),
+    company: z.string().min(1, 'Company is required'),
+    startDate: z.string().min(1, 'Start date is required'),
+    endDate: z.string().optional(),
+    description: z.string().min(1, 'Description is required'),
+  })).min(1, 'At least one work experience is required'),
+  education: z.array(z.object({
+    institution: z.string().min(1, 'Institution is required'),
+    degree: z.string().min(1, 'Degree is required'),
+    startDate: z.string().min(1, 'Start date is required'),
+    endDate: z.string().min(1, 'End date is required'),
+  })).min(1, 'At least one education entry is required'),
+  skills: z.array(z.object({
+    value: z.string().min(1, 'Skill cannot be empty')
+  })).min(1, 'At least one skill is required'),
+});
+
+const recommendationsInputSchema = z.object({
+  hobbies: z.string().min(1, 'Hobbies are required'),
+  interests: z.string().min(1, 'Interests are required'),
+  skills: z.string().min(1, 'Skills are required'),
+});
+
+
+export async function handleGenerateResume(values: unknown) {
+  const parsed = resumeInputSchema.safeParse(values);
+  if (!parsed.success) {
+    return { error: 'Invalid input.' };
+  }
+
+  try {
+    const input: GenerateResumeInput = {
+      ...parsed.data,
+      skills: parsed.data.skills.map(s => s.value),
+    };
+    const result = await generateResume(input);
+    return { success: true, data: result };
+  } catch (e) {
+    console.error(e);
+    return { error: 'Failed to generate resume. Please try again.' };
+  }
+}
+
+export async function handleGetRecommendations(values: unknown) {
+  const parsed = recommendationsInputSchema.safeParse(values);
+  if (!parsed.success) {
+    return { error: 'Invalid input.' };
+  }
+  
+  try {
+    const input: PersonalizedCareerRecommendationsInput = parsed.data;
+    const result = await personalizedCareerRecommendations(input);
+    return { success: true, data: result };
+  } catch (e) {
+    console.error(e);
+    return { error: 'Failed to get recommendations. Please try again.' };
+  }
+}
