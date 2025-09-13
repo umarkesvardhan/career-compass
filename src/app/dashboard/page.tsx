@@ -10,7 +10,6 @@ import {
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import {
-  ArrowRight,
   Briefcase,
   CheckCircle,
   FileText,
