@@ -18,17 +18,3 @@ export type Career = {
     url: string;
   }[];
 };
-
-export type Resource = {
-  title: string;
-  description: string;
-  url: string;
-  category: string;
-};
-
-export type ProgressItem = {
-  id: string;
-  title: string;
-  completed: boolean;
-  category: string;
-};

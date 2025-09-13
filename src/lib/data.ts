@@ -1,4 +1,4 @@
-import type { Career, Resource, ProgressItem } from './types';
+import type { Career } from './types';
 
 export const careers: Career[] = [
   {
@@ -146,77 +146,4 @@ export const careers: Career[] = [
         }
     ]
   }
-];
-
-export const resources: Resource[] = [
-    {
-        title: 'Coursera',
-        description: 'Online learning platform with courses from top universities and companies.',
-        url: 'https://www.coursera.org',
-        category: 'Upskilling Platform'
-    },
-    {
-        title: 'Udemy',
-        description: 'A global marketplace for learning and teaching online with a massive course library.',
-        url: 'https://www.udemy.com',
-        category: 'Upskilling Platform'
-    },
-    {
-        title: 'The Balance Careers',
-        description: 'Provides expert advice on job searching, resume writing, and career planning.',
-        url: 'https://www.thebalancemoney.com/careers-4073550',
-        category: 'Article'
-    },
-    {
-        title: 'LinkedIn Learning',
-        description: 'Develop skills with expert-led online video tutorials.',
-        url: 'https://www.linkedin.com/learning',
-        category: 'Upskilling Platform'
-    },
-    {
-        title: 'Glassdoor',
-        description: 'Find jobs, company reviews, and salary information.',
-        url: 'https://www.glassdoor.com',
-        category: 'Career Counseling'
-    },
-    {
-        title: 'Codecademy',
-        description: 'Learn to code interactively, for free.',
-        url: 'https://www.codecademy.com',
-        category: 'Tutorial'
-    }
-];
-
-
-export const progressItems: ProgressItem[] = [
-    {
-        id: '1',
-        title: 'Complete Google UX Design Certificate',
-        completed: true,
-        category: 'Education'
-    },
-    {
-        id: '2',
-        title: 'Build a portfolio website',
-        completed: false,
-        category: 'Projects'
-    },
-    {
-        id: '3',
-        title: 'Learn advanced Figma prototyping',
-        completed: true,
-        category: 'Skills'
-    },
-    {
-        id: '4',
-        title: 'Network with 5 UX professionals',
-        completed: false,
-        category: 'Networking'
-    },
-    {
-        id: '5',
-        title: 'Apply to 10 junior UX designer roles',
-        completed: false,
-        category: 'Job Application'
-    }
 ];
