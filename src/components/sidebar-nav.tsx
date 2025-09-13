@@ -21,6 +21,7 @@ import {
   FileQuestion,
   Sparkles,
   Palette,
+  TrendingUp,
 } from 'lucide-react';
 
 const links = [
@@ -32,6 +33,7 @@ const links = [
   { href: '/progress', label: 'My Progress', icon: Target },
   { href: '/soft-skills', label: 'Soft Skills', icon: Sparkles },
   { href: '/portfolio-builder', label: 'Portfolio Builder', icon: Palette },
+  { href: '/career-insights', label: 'Career Insights', icon: TrendingUp },
 ];
 
 export function AppSidebarNav() {
