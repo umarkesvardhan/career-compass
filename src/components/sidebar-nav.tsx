@@ -22,6 +22,7 @@ import {
   Sparkles,
   Palette,
   TrendingUp,
+  Wrench,
 } from 'lucide-react';
 
 const links = [
@@ -34,6 +35,7 @@ const links = [
   { href: '/soft-skills', label: 'Soft Skills', icon: Sparkles },
   { href: '/portfolio-builder', label: 'Portfolio Builder', icon: Palette },
   { href: '/career-insights', label: 'Career Insights', icon: TrendingUp },
+  { href: '/job-toolkit', label: 'Job Toolkit', icon: Wrench },
 ];
 
 export function AppSidebarNav() {
