@@ -27,44 +27,29 @@ const GenerateInterviewQuestionsOutputSchema = z.object({
 export type GenerateInterviewQuestionsOutput = z.infer<typeof GenerateInterviewQuestionsOutputSchema>;
 
 export async function generateInterviewQuestions(input: GenerateInterviewQuestionsInput): Promise<GenerateInterviewQuestionsOutput> {
-  const result = await generateInterviewQuestionsFlow(input);
-  try {
-    const parsed = JSON.parse(result);
-    // Let's validate the parsed object against our schema to be safe
-    return GenerateInterviewQuestionsOutputSchema.parse(parsed);
-  } catch (e) {
-    console.error("Failed to parse AI response for interview questions", e);
-    throw new Error("Failed to generate valid interview questions.");
-  }
+  return generateInterviewQuestionsFlow(input);
 }
 
 const prompt = ai.definePrompt({
   name: 'generateInterviewQuestionsPrompt',
   input: {schema: GenerateInterviewQuestionsInputSchema},
+  output: {schema: GenerateInterviewQuestionsOutputSchema},
   prompt: `You are an expert career coach. Generate a list of 10 common and insightful interview questions for a candidate applying for a role in the '{{{careerField}}}' field. 
   
-  For each question, provide a concise but powerful "success tip" on how to best answer it. Focus on what interviewers are typically looking for with that question.
-  
-  Your output MUST be a valid JSON object that strictly adheres to the following structure: 
-  {
-    "questions": [
-      {
-        "question": "The interview question text",
-        "tip": "The success tip text"
-      }
-    ]
-  }
-  Do not include any extra text, formatting, or markdown like \`\`\`json. The response should be only the JSON object.`,
+  For each question, provide a concise but powerful "success tip" on how to best answer it. Focus on what interviewers are typically looking for with that question.`,
 });
 
 const generateInterviewQuestionsFlow = ai.defineFlow(
   {
     name: 'generateInterviewQuestionsFlow',
     inputSchema: GenerateInterviewQuestionsInputSchema,
-    outputSchema: z.string(),
+    outputSchema: GenerateInterviewQuestionsOutputSchema,
   },
   async input => {
-    const response = await prompt(input);
-    return response.text;
+    const {output} = await prompt(input);
+    if (!output) {
+        throw new Error("Failed to get a structured response from the AI.");
+    }
+    return output;
   }
 );
