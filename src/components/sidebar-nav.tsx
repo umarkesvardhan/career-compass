@@ -20,6 +20,7 @@ import {
   Settings,
   Target,
   FileQuestion,
+  Sparkles,
 } from 'lucide-react';
 
 const links = [
@@ -30,6 +31,7 @@ const links = [
   { href: '/resume-builder', label: 'AI Resume Builder', icon: FileText },
   { href: '/interview-prep', label: 'AI Interview Prep', icon: Mic },
   { href: '/progress', label: 'My Progress', icon: Target },
+  { href: '/soft-skills', label: 'Soft Skills', icon: Sparkles },
 ];
 
 export function AppSidebarNav() {
