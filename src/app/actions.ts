@@ -9,6 +9,10 @@ import {
   personalizedCareerRecommendations,
   type PersonalizedCareerRecommendationsInput,
 } from '@/ai/flows/personalized-career-recommendations';
+import {
+    generateProgressRoadmap,
+    type GenerateProgressRoadmapInput
+} from '@/ai/flows/progress-roadmap-generator';
 import { z } from 'zod';
 
 const resumeInputSchema = z.object({
@@ -44,6 +48,10 @@ const recommendationsInputSchema = z.object({
 
 const interviewQuestionsInputSchema = z.object({
   careerField: z.string().min(1, 'Career field is required'),
+});
+
+const progressRoadmapInputSchema = z.object({
+    careerField: z.string().min(1, 'Career field is required'),
 });
 
 
@@ -95,5 +103,21 @@ export async function handleGenerateInterviewQuestions(values: unknown) {
     } catch (e) {
         console.error(e);
         return { error: 'Failed to generate questions. Please try again.' };
+    }
+}
+
+export async function handleGenerateProgressRoadmap(values: unknown) {
+    const parsed = progressRoadmapInputSchema.safeParse(values);
+    if (!parsed.success) {
+        return { error: 'Invalid input.' };
+    }
+
+    try {
+        const input: GenerateProgressRoadmapInput = parsed.data;
+        const result = await generateProgressRoadmap(input);
+        return { success: true, data: result };
+    } catch (e) {
+        console.error(e);
+        return { error: 'Failed to generate roadmap. Please try again.' };
     }
 }
