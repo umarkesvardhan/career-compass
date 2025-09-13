@@ -37,7 +37,7 @@ const formSchema = z.object({
 
 type FormData = z.infer<typeof formSchema>;
 type ProgressItem = {
-    id: string;
+    id: number;
     title: string;
     category: string;
     completed: boolean;
@@ -72,7 +72,7 @@ export default function ProgressTracker() {
     }
   };
 
-  const handleCheckboxChange = (id: string) => {
+  const handleCheckboxChange = (id: number) => {
     setRoadmap(prev => 
         prev.map(item => 
             item.id === id ? {...item, completed: !item.completed} : item
@@ -170,6 +170,7 @@ export default function ProgressTracker() {
 
                 {categories.map(category => {
                     const categoryItems = roadmap.filter(item => item.category === category);
+                    if (categoryItems.length === 0) return null;
                     return (
                         <Card key={category}>
                             <CardHeader>
@@ -178,8 +179,8 @@ export default function ProgressTracker() {
                             <CardContent className="space-y-4">
                                 {categoryItems.map(item => (
                                     <div key={item.id} className="flex items-center space-x-3 p-3 rounded-md border bg-card hover:bg-muted/50 transition-colors">
-                                        <Checkbox id={item.id} checked={item.completed} onCheckedChange={() => handleCheckboxChange(item.id)} />
-                                        <Label htmlFor={item.id} className={`flex-grow ${item.completed ? 'line-through text-muted-foreground' : ''}`}>
+                                        <Checkbox id={String(item.id)} checked={item.completed} onCheckedChange={() => handleCheckboxChange(item.id)} />
+                                        <Label htmlFor={String(item.id)} className={`flex-grow ${item.completed ? 'line-through text-muted-foreground' : ''}`}>
                                             {item.title}
                                         </Label>
                                         <Badge variant={item.completed ? 'default' : 'secondary'}>

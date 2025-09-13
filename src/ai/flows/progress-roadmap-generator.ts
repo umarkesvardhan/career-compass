@@ -18,7 +18,7 @@ export type GenerateProgressRoadmapInput = z.infer<typeof GenerateProgressRoadma
 
 const GenerateProgressRoadmapOutputSchema = z.object({
   roadmap: z.array(z.object({
-    id: z.string().describe('A unique identifier for the milestone.'),
+    id: z.number().describe('A unique identifier for the milestone (e.g., 1, 2, 3).'),
     title: z.string().describe('The title of the milestone.'),
     category: z.string().describe('The category of the milestone (e.g., Education, Skills, Projects).'),
   })).describe('A list of milestones for the career roadmap.'),
@@ -35,7 +35,12 @@ const prompt = ai.definePrompt({
   output: {schema: GenerateProgressRoadmapOutputSchema},
   prompt: `You are an expert career advisor. Generate a comprehensive progress roadmap for someone starting in the '{{{careerField}}}' field. 
 
-  Create a list of 5-7 actionable milestones. Each milestone should have a unique ID, a clear title, and belong to one of the following categories: Education, Skills, Projects, Networking, or Job Application.`,
+  Create a list of 5-7 actionable milestones. Each milestone must have:
+  1.  A unique numerical 'id' (e.g., 1, 2, 3).
+  2.  A clear 'title'.
+  3.  A 'category' from one of the following: Education, Skills, Projects, Networking, or Job Application.
+  
+  Ensure the output is a valid JSON object matching the requested schema.`,
 });
 
 const generateProgressRoadmapFlow = ai.defineFlow(
