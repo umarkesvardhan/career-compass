@@ -4,8 +4,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { handleGenerateProgressRoadmap } from '@/app/actions';
-import type { GenerateProgressRoadmapOutput } from '@/ai/flows/progress-roadmap-generator';
+import { handleGenerateProgressRoadmap, handleGenerateTaskBreakdown } from '@/app/actions';
 import { Button } from '@/components/ui/button';
 import {
   Form,
@@ -28,19 +27,27 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
-import { Bot, Loader2, Target, Wand2 } from 'lucide-react';
+import { Bot, ChevronDown, Loader2, Target, Wand2 } from 'lucide-react';
 import { careers } from '@/lib/data';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
+import { Skeleton } from '@/components/ui/skeleton';
 
 const formSchema = z.object({
   careerField: z.string().min(1, 'Please select a career field.'),
 });
 
 type FormData = z.infer<typeof formSchema>;
+type Task = {
+    task: string;
+    completed: boolean;
+}
 type ProgressItem = {
     id: number;
     title: string;
     category: string;
     completed: boolean;
+    tasks?: Task[];
+    tasksLoading?: boolean;
 }
 
 export default function ProgressTracker() {
@@ -78,6 +85,38 @@ export default function ProgressTracker() {
             item.id === id ? {...item, completed: !item.completed} : item
         )
     );
+  }
+
+  const handleTaskCheckboxChange = (milestoneId: number, taskIndex: number) => {
+    setRoadmap(prev =>
+        prev.map(item => {
+            if (item.id === milestoneId && item.tasks) {
+                const newTasks = [...item.tasks];
+                newTasks[taskIndex].completed = !newTasks[taskIndex].completed;
+                return {...item, tasks: newTasks};
+            }
+            return item;
+        })
+    );
+  }
+
+  const fetchTasks = async (milestoneId: number) => {
+    const milestone = roadmap.find(item => item.id === milestoneId);
+    if (!milestone || milestone.tasks) return;
+
+    setRoadmap(prev => prev.map(item => item.id === milestoneId ? {...item, tasksLoading: true} : item));
+    const result = await handleGenerateTaskBreakdown({ milestoneTitle: milestone.title });
+    setRoadmap(prev => prev.map(item => {
+        if (item.id === milestoneId) {
+            if (result.error || !result.data) {
+                toast({ variant: 'destructive', title: 'Error', description: 'Failed to generate tasks.' });
+                return {...item, tasksLoading: false };
+            }
+            const tasks = result.data.tasks.map(t => ({...t, completed: false}));
+            return {...item, tasks, tasksLoading: false};
+        }
+        return item;
+    }));
   }
 
   const completedCount = roadmap.filter(item => item.completed).length;
@@ -178,15 +217,40 @@ export default function ProgressTracker() {
                             </CardHeader>
                             <CardContent className="space-y-4">
                                 {categoryItems.map(item => (
-                                    <div key={item.id} className="flex items-center space-x-3 p-3 rounded-md border bg-card hover:bg-muted/50 transition-colors">
-                                        <Checkbox id={String(item.id)} checked={item.completed} onCheckedChange={() => handleCheckboxChange(item.id)} />
-                                        <Label htmlFor={String(item.id)} className={`flex-grow ${item.completed ? 'line-through text-muted-foreground' : ''}`}>
-                                            {item.title}
-                                        </Label>
-                                        <Badge variant={item.completed ? 'default' : 'secondary'}>
-                                            {item.completed ? 'Completed' : 'Pending'}
-                                        </Badge>
-                                    </div>
+                                    <Collapsible key={item.id} className="space-y-4">
+                                        <div className="flex items-center space-x-3 p-3 rounded-md border bg-card hover:bg-muted/50 transition-colors">
+                                            <Checkbox id={String(item.id)} checked={item.completed} onCheckedChange={() => handleCheckboxChange(item.id)} />
+                                            <Label htmlFor={String(item.id)} className={`flex-grow ${item.completed ? 'line-through text-muted-foreground' : ''}`}>
+                                                {item.title}
+                                            </Label>
+                                            <Badge variant={item.completed ? 'default' : 'secondary'} className="hidden sm:inline-flex">
+                                                {item.completed ? 'Completed' : 'Pending'}
+                                            </Badge>
+                                            <CollapsibleTrigger asChild>
+                                                <Button variant="ghost" size="sm" onClick={() => fetchTasks(item.id)}>
+                                                    <span className="hidden sm:inline">Show Tasks</span>
+                                                    <ChevronDown className="h-4 w-4 sm:ml-2" />
+                                                </Button>
+                                            </CollapsibleTrigger>
+                                        </div>
+                                        <CollapsibleContent className="pl-8 pr-4 pb-2 space-y-3">
+                                            {item.tasksLoading && (
+                                                <div className="space-y-2">
+                                                    <Skeleton className="h-4 w-3/4" />
+                                                    <Skeleton className="h-4 w-1/2" />
+                                                    <Skeleton className="h-4 w-2/3" />
+                                                </div>
+                                            )}
+                                            {item.tasks?.map((task, index) => (
+                                                <div key={index} className="flex items-center space-x-3">
+                                                    <Checkbox id={`${item.id}-task-${index}`} checked={task.completed} onCheckedChange={() => handleTaskCheckboxChange(item.id, index)} />
+                                                    <Label htmlFor={`${item.id}-task-${index}`} className={`flex-grow text-sm ${task.completed ? 'line-through text-muted-foreground' : ''}`}>
+                                                        {task.task}
+                                                    </Label>
+                                                </div>
+                                            ))}
+                                        </CollapsibleContent>
+                                    </Collapsible>
                                 ))}
                             </CardContent>
                         </Card>
