@@ -22,10 +22,12 @@ export function AppHeader() {
         </Link>
       </div>
       <div className="flex items-center gap-2">
-        <Button variant="ghost" size="sm">
-          Sign In
+        <Button asChild variant="ghost" size="sm">
+          <Link href="/signin">Sign In</Link>
         </Button>
-        <Button>Sign Up</Button>
+        <Button asChild>
+          <Link href="/signup">Sign Up</Link>
+        </Button>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="outline" size="icon" className="rounded-full">
