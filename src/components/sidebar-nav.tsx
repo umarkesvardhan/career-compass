@@ -16,7 +16,6 @@ import {
   FileText,
   GanttChartSquare,
   LayoutDashboard,
-  Library,
   Mic,
   Settings,
   Target,
@@ -29,7 +28,6 @@ const links = [
   { href: '/resume-builder', label: 'AI Resume Builder', icon: FileText },
   { href: '/interview-prep', label: 'AI Interview Prep', icon: Mic },
   { href: '/progress', label: 'My Progress', icon: Target },
-  { href: '/resources', label: 'Resource Hub', icon: Library },
 ];
 
 export function AppSidebarNav() {
