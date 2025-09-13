@@ -15,7 +15,7 @@ import {
   Briefcase,
   FileText,
   GanttChartSquare,
-  Home,
+  LayoutDashboard,
   Library,
   Mic,
   Settings,
@@ -23,7 +23,7 @@ import {
 } from 'lucide-react';
 
 const links = [
-  { href: '/', label: 'Dashboard', icon: Home },
+  { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/careers', label: 'Explore Careers', icon: Briefcase },
   { href: '/recommendations', label: 'AI Recommendations', icon: Bot },
   { href: '/resume-builder', label: 'AI Resume Builder', icon: FileText },
