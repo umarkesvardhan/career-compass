@@ -11,7 +11,6 @@ import {
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import {
-  Bot,
   Briefcase,
   FileText,
   GanttChartSquare,
@@ -28,7 +27,6 @@ const links = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/careers', label: 'Explore Careers', icon: Briefcase },
   { href: '/career-quiz', label: 'Career Quiz', icon: FileQuestion },
-  { href: '/recommendations', label: 'AI Recommendations', icon: Bot },
   { href: '/resume-builder', label: 'AI Resume Builder', icon: FileText },
   { href: '/interview-prep', label: 'AI Interview Prep', icon: Mic },
   { href: '/progress', label: 'My Progress', icon: Target },
